@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hynx Reach – وظيفة مندوبة مبيعات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #080720;
+  --card-bg:  #0f0d2e;
+  --p1:       #6c4fff;
+  --p2:       #3a7bd5;
+  --p3:       #9b7fff;
+  --cyan:     #00d4ff;
+  --gold:     #f5c842;
+  --w:        #ffffff;
+  --wd:       rgba(255,255,255,0.55);
+  --ws:       rgba(255,255,255,0.85);
+  --border:   rgba(108,79,255,0.3);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+
+body {
+  background: var(--bg);
+  font-family: 'Cairo','Tajawal',sans-serif;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px 16px;
+}
+
+/* ── CARD ── */
+.card {
+  width:100%;
+  max-width:700px;
+  background: linear-gradient(160deg,#14103a 0%,#0c0a28 55%,#13103a 100%);
+  border-radius:28px;
+  border:1px solid var(--border);
+  box-shadow:0 0 80px rgba(108,79,255,0.22),0 0 160px rgba(0,212,255,0.07);
+  overflow:hidden;
+  position:relative;
+}
+
+/* ── HEADER ── */
+.header {
+  background:linear-gradient(135deg,#1c1560,#261d88,#1a1458);
+  padding:22px 32px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  position:relative;
+  z-index:2;
+}
+.logo-wrap { display:flex;align-items:center;gap:12px }
+.logo-svg { flex-shrink:0 }
+.logo-txt { line-height:1 }
+.logo-txt .brand { font-size:22px;font-weight:900;color:#fff;letter-spacing:.5px }
+.logo-txt .brand em { font-style:normal;color:var(--p3) }
+.logo-txt .url { font-size:11px;color:var(--wd);letter-spacing:2px;text-transform:uppercase;margin-top:3px;display:block }
+.badge {
+  background:linear-gradient(135deg,var(--p1),var(--p2));
+  color:#fff;padding:8px 20px;border-radius:50px;
+  font-size:12px;font-weight:700;letter-spacing:1px;
+  box-shadow:0 4px 18px rgba(108,79,255,0.5);
+  animation:glow 2.5s ease-in-out infinite;
+}
+@keyframes glow{0%,100%{box-shadow:0 4px 18px rgba(108,79,255,0.5)}50%{box-shadow:0 4px 30px rgba(108,79,255,0.8)}}
+
+/* ── HERO VISUAL ── */
+.hero-visual {
+  position:relative;
+  background:linear-gradient(180deg,#1c1768 0%,#0f0d30 100%);
+  height:260px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+/* Animated grid background */
+.hero-visual::before {
+  content:'';
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(108,79,255,0.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(108,79,255,0.08) 1px,transparent 1px);
+  background-size:40px 40px;
+  animation:grid-move 8s linear infinite;
+}
+@keyframes grid-move{from{transform:translateY(0)}to{transform:translateY(40px)}}
+
+/* Glow orbs */
+.orb {
+  position:absolute;
+  border-radius:50%;
+  filter:blur(60px);
+  pointer-events:none;
+}
+.orb1{width:300px;height:300px;background:rgba(108,79,255,0.2);top:-80px;left:-60px}
+.orb2{width:200px;height:200px;background:rgba(0,212,255,0.12);bottom:-60px;right:-40px}
+.orb3{width:150px;height:150px;background:rgba(245,200,66,0.07);top:20px;right:80px}
+
+/* Central illustration */
+.scene {
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:28px;
+}
+
+/* Floating cards around center */
+.f-card {
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(108,79,255,0.35);
+  border-radius:14px;
+  padding:14px 16px;
+  backdrop-filter:blur(8px);
+  min-width:130px;
+  animation:float 4s ease-in-out infinite;
+}
+.f-card:nth-child(1){animation-delay:0s}
+.f-card:nth-child(3){animation-delay:-2s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.f-card .fc-label{font-size:10px;color:var(--wd);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
+.f-card .fc-value{font-size:15px;font-weight:800;color:#fff}
+.f-card .fc-sub{font-size:11px;color:var(--p3);margin-top:3px}
+.fc-dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--cyan));display:inline-block;margin-left:5px;box-shadow:0 0 7px var(--p1)}
+
+/* Center avatar */
+.avatar-wrap {
+  position:relative;
+  z-index:3;
+}
+.avatar-ring {
+  width:110px;height:110px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--p1),var(--p2),var(--cyan));
+  padding:3px;
+  animation:spin-ring 6s linear infinite;
+}
+@keyframes spin-ring{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+
+.avatar-inner {
+  width:100%;height:100%;
+  border-radius:50%;
+  background:linear-gradient(145deg,#1e1870,#130f45);
+  display:flex;align-items:center;justify-content:center;
+  font-size:46px;
+}
+
+/* Connecting lines SVG */
+.connect-lines {
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  z-index:1;
+  opacity:0.3;
+}
+
+/* Bottom gradient fade */
+.hero-visual::after {
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;
+  height:80px;
+  background:linear-gradient(to top,#0c0a28,transparent);
+  z-index:4;
+}
+
+/* Job title overlay */
+.hero-title-bar {
+  position:absolute;bottom:0;left:0;right:0;
+  z-index:5;
+  padding:16px 32px 20px;
+  text-align:center;
+}
+.htb-tag {
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(108,79,255,0.18);
+  border:1px solid rgba(108,79,255,0.4);
+  border-radius:50px;padding:6px 18px;
+  font-size:11px;color:var(--p3);
+  letter-spacing:1.5px;text-transform:uppercase;font-weight:700;
+  margin-bottom:10px;
+}
+.htb-main {
+  font-size:clamp(22px,4vw,32px);
+  font-weight:900;color:#fff;line-height:1.2;
+}
+.htb-main .hl {
+  background:linear-gradient(90deg,#a78bff,var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ── DIVIDER ── */
+.div { height:1px;background:linear-gradient(90deg,transparent,rgba(108,79,255,0.5),transparent);margin:0 32px;position:relative;z-index:2 }
+
+/* ── SECTION ── */
+.sec { position:relative;z-index:2;padding:24px 32px }
+.sec-title {
+  font-size:11px;font-weight:700;color:var(--p3);
+  letter-spacing:2.5px;text-transform:uppercase;
+  margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(108,79,255,0.4),transparent)}
+
+/* REQUIREMENTS GRID */
+.req-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.req-grid{grid-template-columns:1fr}}
+.req-item {
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(108,79,255,0.18);
+  border-radius:13px;padding:13px 15px;
+  display:flex;align-items:center;gap:11px;
+  transition:.2s;
+}
+.req-item:hover{background:rgba(108,79,255,0.08);border-color:rgba(108,79,255,0.4)}
+.ri-icon{
+  width:34px;height:34px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(108,79,255,0.25),rgba(58,123,213,0.15));
+  border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.ri-label{font-size:10.5px;color:var(--wd)}
+.ri-val{font-size:13px;color:var(--ws);font-weight:700;margin-top:2px}
+
+/* SKILLS */
+.skills-list{display:flex;flex-direction:column;gap:9px}
+.sk-row{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:12px 16px;
+  background:rgba(255,255,255,0.025);
+  border:1px solid rgba(108,79,255,0.12);
+  border-radius:11px;
+}
+.sk-dot{
+  width:20px;height:20px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--p1),var(--cyan));
+  border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:11px;margin-top:1px;
+}
+.sk-row p{font-size:13.5px;color:var(--ws);font-weight:500;line-height:1.5}
+.sk-row p strong{color:#fff;font-weight:800}
+
+/* PERKS */
+.perks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:480px){.perks-grid{grid-template-columns:1fr 1fr}}
+.pk-card{
+  background:linear-gradient(135deg,rgba(108,79,255,0.1),rgba(58,123,213,0.06));
+  border:1px solid rgba(108,79,255,0.22);
+  border-radius:13px;padding:16px 10px;text-align:center;
+  transition:.2s;
+}
+.pk-card:hover{transform:translateY(-3px);border-color:rgba(108,79,255,0.45)}
+.pk-emoji{font-size:22px;margin-bottom:7px}
+.pk-label{font-size:12px;color:var(--ws);font-weight:600;line-height:1.4}
+
+/* CTA */
+.cta-sec{position:relative;z-index:2;padding:20px 32px 32px;text-align:center}
+.cta-box{
+  background:linear-gradient(135deg,rgba(108,79,255,0.18),rgba(58,123,213,0.12));
+  border:1px solid rgba(108,79,255,0.38);
+  border-radius:20px;padding:26px 22px;
+  position:relative;overflow:hidden;
+}
+.cta-box::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:150px;height:150px;
+  background:radial-gradient(circle,rgba(108,79,255,0.2),transparent 70%);
+  pointer-events:none;
+}
+.cta-h{font-size:18px;font-weight:800;color:#fff;margin-bottom:7px}
+.cta-p{font-size:13px;color:var(--wd);line-height:1.6;margin-bottom:20px}
+.cta-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,var(--p1),var(--p2));
+  color:#fff;padding:14px 32px;border-radius:50px;
+  font-size:15px;font-weight:800;text-decoration:none;
+  box-shadow:0 8px 28px rgba(108,79,255,0.5);
+  max-width:320px;margin:0 auto 18px;
+  transition:.2s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(108,79,255,0.65)}
+.social-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.s-chip{
+  padding:5px 14px;border-radius:50px;font-size:11.5px;font-weight:700;
+  border:1px solid rgba(255,255,255,0.12);
+  color:var(--wd);background:rgba(255,255,255,0.05);
+}
+.s-chip.web{color:var(--p3);border-color:rgba(108,79,255,0.35);background:rgba(108,79,255,0.1)}
+
+/* FOOTER */
+.footer{
+  background:rgba(0,0,0,0.3);
+  padding:13px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(108,79,255,0.18);
+  flex-wrap:wrap;gap:8px;
+  position:relative;z-index:2;
+}
+.f-left{font-size:11px;color:var(--wd);display:flex;align-items:center;gap:7px}
+.f-dot{width:6px;height:6px;background:var(--p1);border-radius:50%;box-shadow:0 0 7px var(--p1);animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.f-right{font-size:11px;color:var(--gold);font-weight:700}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- ══ HEADER ══ -->
+  <div class="header">
+    <div class="logo-wrap">
+      <!-- Hynx Logo SVG -->
+      <svg class="logo-svg" width="46" height="46" viewBox="0 0 46 46" fill="none">
+        <rect width="46" height="46" rx="12" fill="url(#lg1)"/>
+        <defs>
+          <linearGradient id="lg1" x1="0" y1="0" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#6c4fff"/>
+            <stop offset="100%" stop-color="#3a7bd5"/>
+          </linearGradient>
+        </defs>
+        <!-- Person icon -->
+        <circle cx="23" cy="16" r="5" fill="white" opacity="0.95"/>
+        <path d="M13 34c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="white" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.95"/>
+        <!-- AI dots -->
+        <circle cx="10" cy="23" r="2.5" fill="#00d4ff" opacity="0.8"/>
+        <circle cx="36" cy="23" r="2.5" fill="#00d4ff" opacity="0.8"/>
+        <line x1="12.5" y1="23" x2="16" y2="20" stroke="#9b7fff" stroke-width="1.3" opacity="0.7"/>
+        <line x1="33.5" y1="23" x2="30" y2="20" stroke="#9b7fff" stroke-width="1.3" opacity="0.7"/>
+      </svg>
+      <div class="logo-txt">
+        <div class="brand">Hynx <em>Reach</em></div>
+        <span class="url">www.hynx.ai</span>
+      </div>
+    </div>
+    <div class="badge">🔥 نحن نوظّف</div>
+  </div>
+
+  <!-- ══ HERO VISUAL ══ -->
+  <div class="hero-visual">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <div class="scene">
+      <!-- Left float card -->
+      <div class="f-card">
+        <div class="fc-label">اكتشاف المواهب</div>
+        <div class="fc-value">+2,400 <span class="fc-dot"></span></div>
+        <div class="fc-sub">محترف مكتشَف</div>
+      </div>
+
+      <!-- Center avatar -->
+      <div class="avatar-wrap">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <!-- Professional woman emoji-style SVG -->
+            <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+              <!-- Head -->
+              <circle cx="28" cy="20" r="11" fill="#FFD6B0"/>
+              <!-- Hair -->
+              <ellipse cx="28" cy="12" rx="11" ry="6" fill="#3d2c8a"/>
+              <ellipse cx="18" cy="19" rx="3" ry="7" fill="#3d2c8a"/>
+              <ellipse cx="38" cy="19" rx="3" ry="7" fill="#3d2c8a"/>
+              <!-- Shoulders / body -->
+              <path d="M14 44 Q14 34 28 32 Q42 34 42 44Z" fill="#6c4fff"/>
+              <!-- Collar -->
+              <path d="M23 32 L28 38 L33 32" stroke="white" stroke-width="1.5" fill="none"/>
+              <!-- Eyes -->
+              <circle cx="24" cy="20" r="1.5" fill="#3d2c8a"/>
+              <circle cx="32" cy="20" r="1.5" fill="#3d2c8a"/>
+              <!-- Smile -->
+              <path d="M24 24 Q28 27 32 24" stroke="#c0845a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+              <!-- Laptop hint -->
+              <rect x="17" y="45" width="22" height="2.5" rx="1" fill="#9b7fff" opacity="0.7"/>
+            </svg>
+          </div>
+        </div>
+        <!-- Pulse rings -->
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:130px;height:130px;border-radius:50%;border:1.5px solid rgba(108,79,255,0.3);animation:pulse-ring 2s ease-out infinite"></div>
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:155px;height:155px;border-radius:50%;border:1px solid rgba(108,79,255,0.15);animation:pulse-ring 2s ease-out infinite .6s"></div>
+      </div>
+
+      <!-- Right float card -->
+      <div class="f-card">
+        <div class="fc-label">الشركات المنضمة</div>
+        <div class="fc-value">+180 <span class="fc-dot"></span></div>
+        <div class="fc-sub">شركة في قطر</div>
+      </div>
+    </div>
+    <style>
+      @keyframes pulse-ring{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1.3);opacity:0}}
+    </style>
+
+    <!-- Title bar at bottom of hero -->
+    <div class="hero-title-bar">
+      <div class="htb-tag">⬡ وظيفة شاغرة — الدوحة، قطر</div>
+      <div class="htb-main">مطلوب <span class="hl">مندوبة مبيعات</span> ميدانية</div>
+    </div>
+  </div>
+
+  <!-- ══ REQUIREMENTS ══ -->
+  <div class="sec">
+    <div class="sec-title">متطلبات الوظيفة</div>
+    <div class="req-grid">
+      <div class="req-item"><div class="ri-icon">📍</div><div><div class="ri-label">موقع العمل</div><div class="ri-val">الدوحة، قطر</div></div></div>
+      <div class="req-item"><div class="ri-icon">⏱️</div><div><div class="ri-label">طبيعة الدوام</div><div class="ri-val">دوام كامل — ميداني</div></div></div>
+      <div class="req-item"><div class="ri-icon">🎓</div><div><div class="ri-label">المؤهل</div><div class="ri-val">بكالوريوس (أي تخصص)</div></div></div>
+      <div class="req-item"><div class="ri-icon">📅</div><div><div class="ri-label">الخبرة</div><div class="ri-val">سنة واحدة فأكثر</div></div></div>
+      <div class="req-item"><div class="ri-icon">🌐</div><div><div class="ri-label">اللغات</div><div class="ri-val">عربي + إنجليزي</div></div></div>
+      <div class="req-item"><div class="ri-icon">🚗</div><div><div class="ri-label">التنقل</div><div class="ri-val">رخصة قيادة سارية</div></div></div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- ══ SKILLS ══ -->
+  <div class="sec">
+    <div class="sec-title">المهارات والخبرات المطلوبة</div>
+    <div class="skills-list">
+      <div class="sk-row"><div class="sk-dot">💼</div><p><strong>خبرة في مبيعات B2B</strong> — زيارة الشركات وتقديم العروض لأصحاب القرار</p></div>
+      <div class="sk-row"><div class="sk-dot">🗣️</div><p><strong>مهارات تواصل استثنائية</strong> — بناء علاقات مهنية سريعة وكسب الثقة</p></div>
+      <div class="sk-row"><div class="sk-dot">🤖</div><p><strong>فهم تقني أساسي</strong> — القدرة على شرح تقنية AI ومنصات SaaS ببساطة</p></div>
+      <div class="sk-row"><div class="sk-dot">👥</div><p><strong>خلفية في HR أو التوظيف</strong> تُعدّ ميزة تنافسية كبرى</p></div>
+      <div class="sk-row"><div class="sk-dot">🎯</div><p><strong>طموح وعمل مستقل</strong> — تحقيق الأهداف بدافع ذاتي وبدون إشراف مستمر</p></div>
+      <div class="sk-row"><div class="sk-dot">💻</div><p><strong>إجادة التقنية</strong> — Tablet / Laptop / تطبيقات العروض التقديمية</p></div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- ══ PERKS ══ -->
+  <div class="sec">
+    <div class="sec-title">ما نقدمه لكِ</div>
+    <div class="perks-grid">
+      <div class="pk-card"><div class="pk-emoji">💰</div><div class="pk-label">راتب ثابت + عمولة مجزية</div></div>
+      <div class="pk-card"><div class="pk-emoji">🚀</div><div class="pk-label">نمو مع إطلاق عالمي</div></div>
+      <div class="pk-card"><div class="pk-emoji">🤝</div><div class="pk-label">عمل مع المؤسس مباشرةً</div></div>
+      <div class="pk-card"><div class="pk-emoji">🌍</div><div class="pk-label">منصة AI عالمية</div></div>
+      <div class="pk-card"><div class="pk-emoji">📈</div><div class="pk-label">مسار واضح للترقي</div></div>
+      <div class="pk-card"><div class="pk-emoji">⭐</div><div class="pk-label">مكافآت تجاوز الأهداف</div></div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- ══ CTA ══ -->
+  <div class="cta-sec">
+    <div class="cta-box">
+      <div class="cta-h">مستعدة للانضمام؟ 🎯</div>
+      <div class="cta-p">أرسلي سيرتك الذاتية مع سطر واحد يصف سبب اهتمامك بهذه الوظيفة</div>
+      <a class="cta-btn" href="mailto:info@hynx.ai">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" stroke="white" stroke-width="2"/><path d="M2 7l10 7 10-7" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        info@hynx.ai
+      </a>
+      <div class="social-row">
+        <span class="s-chip web">🌐 www.hynx.ai</span>
+        <span class="s-chip">𝕏 Twitter</span>
+        <span class="s-chip">in LinkedIn</span>
+        <span class="s-chip">f Facebook</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <div class="footer">
+    <div class="f-left"><span class="f-dot"></span> Powered by Leading AI — Hynx Reach</div>
+    <div class="f-right">⚡ أماكن محدودة — تقدمي الآن</div>
+  </div>
+
+</div>
+</body>
+</html>
